@@ -135,9 +135,10 @@ while depends:
     try:
         t = next(k for k in depends)
         for h in t:
-            h0x, h1y = z3.Reals(f"{h}x {h}y")
-            symbols[h] = h0x, h1y
-            computed[h] = h0x, h1y
+            if h not in computed:
+                h0x, h1y = z3.Reals(f"{h}x {h}y")
+                symbols[h] = h0x, h1y
+                computed[h] = h0x, h1y
     except StopIteration: pass
 
 
